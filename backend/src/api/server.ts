@@ -5,6 +5,7 @@ import { ATTRIBUTION, ATTRIBUTION_URL, priceHistory } from "../coingecko/client.
 import * as repo from "../db/repo.js";
 import type { CallRow, CallerStats } from "../db/repo.js";
 import { neededMovePct } from "../domain/grading.js";
+import { openApiSpec, swaggerHtml } from "./openapi.js";
 import { agentWallet, explorerAddressUrl, explorerTxUrl } from "../solana/memo.js";
 
 /**
@@ -59,6 +60,17 @@ export function createApi(): Hono {
   app.use("/v1/*", cors({ origin: [origin, "http://localhost:3000"], allowMethods: ["GET"] }));
 
   app.get("/health", (c) => c.json({ ok: true, time: new Date().toISOString() }));
+
+  // API docs: OpenAPI spec and Swagger UI. The server URL is taken from the request so it works on any host.
+  const publicOrigin = (c: { req: { url: string; header: (n: string) => string | undefined } }) => {
+    const u = new URL(c.req.url);
+    const proto = c.req.header("x-forwarded-proto") ?? u.protocol.replace(":", "");
+    const host = c.req.header("x-forwarded-host") ?? u.host;
+    return `${proto}://${host}`;
+  };
+  app.get("/openapi.json", (c) => c.json(openApiSpec(publicOrigin(c))));
+  app.get("/docs", (c) => c.html(swaggerHtml("/openapi.json")));
+  app.get("/", (c) => c.redirect("/docs"));
 
   app.get("/v1/meta", (c) =>
     c.json({
