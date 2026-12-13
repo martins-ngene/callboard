@@ -50,6 +50,8 @@ Every call is in exactly one state. Show state with an icon and a word, never wi
 
 ## API (read-only, JSON, GET only)
 
+Live docs: `GET /docs` (Swagger UI) and `GET /openapi.json` (OpenAPI 3.1). The spec lives in `backend/src/api/openapi.ts`; update it together with this section.
+
 Base: `NEXT_PUBLIC_API_URL`. Every response that shows CoinGecko data includes `attribution`; render it on the page.
 
 ```ts

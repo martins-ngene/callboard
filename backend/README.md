@@ -31,4 +31,5 @@ Run only one instance at a time: two bot processes polling the same token confli
 | `src/solana/memo.ts` | Agent wallet, memo payloads, Explorer links |
 | `src/bot/messages.ts` | Every message the bot sends (UI/UX owns the wording) |
 | `src/api/server.ts` | Read API for the web app |
+| `src/api/openapi.ts` | OpenAPI spec and Swagger UI page (`/openapi.json`, `/docs`) |
 | `src/db/schema.sql`, `src/db/repo.ts` | Tables and queries |

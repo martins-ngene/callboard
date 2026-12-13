@@ -56,6 +56,15 @@ Other commands:
 | `npm run db:migrate` | Apply the schema (also runs on every start) |
 | `npm run wallet:balance` | Agent wallet balance on the configured cluster |
 
+## API docs
+
+The backend serves its own API documentation:
+
+- **Swagger UI:** `/docs` (the root URL redirects there). Every endpoint can be run from the page with "Execute".
+- **OpenAPI 3.1 spec:** `/openapi.json`
+
+Locally that is http://localhost:8080/docs. The API is read-only: it lists recorded calls, caller records, the leaderboard and each call's price history and Solana receipts, so anyone can check the agent's work without Telegram.
+
 ## How it works
 
 1. A user sends a call to the bot (any message in a private chat; `/call …`, a mention or a reply in groups).

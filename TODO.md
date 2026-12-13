@@ -24,6 +24,7 @@ Done:
 - [x] Telegram bot: calls in DMs and groups, confirm/cancel/switch-token buttons, /mycalls, /leaderboard, /caller, /help
 - [x] Grader loop with live checks and history confirmation after the deadline
 - [x] Public read API for the web app
+- [x] OpenAPI spec and Swagger UI at `/docs`
 - [x] Low wallet balance alert
 - [x] Unit tests for grading, parsing, formatting and memo encoding
 
@@ -35,7 +36,7 @@ Left:
 - [ ] Check the `/onchain/search/pools` and OHLCV responses match the client's field names; adjust if not
 - [ ] Stretch: daily digest posted to a group
 - [ ] Stretch: X as a second input
-- [ ] README: add bot handle, web link, screenshots/GIFs
+- [ ] README: add bot handle, web link, API docs link (`<backend URL>/docs`), screenshots/GIFs
 
 ## Frontend (web)
 
