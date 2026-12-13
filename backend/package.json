@@ -1,0 +1,39 @@
+{
+  "name": "callboard-backend",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Callboard agent: Telegram bot, call parsing, CoinGecko pricing, Solana memo receipts, grader and public read API",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "start": "node dist/index.js",
+    "build": "tsc -p tsconfig.json && cp src/db/schema.sql dist/db/schema.sql",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "db:migrate": "tsx src/db/migrate.ts",
+    "wallet:new": "tsx scripts/new-wallet.ts",
+    "wallet:balance": "tsx scripts/wallet-balance.ts",
+    "smoke:coingecko": "tsx scripts/smoke-coingecko.ts",
+    "smoke:parse": "tsx scripts/smoke-parse.ts"
+  },
+  "dependencies": {
+    "@hono/node-server": "^1.19.19",
+    "@solana/web3.js": "^1.99.0",
+    "bs58": "^6.0.0",
+    "dotenv": "^16.4.7",
+    "grammy": "^1.48.0",
+    "hono": "^4.13.26",
+    "pg": "^8.23.1",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/pg": "^8.11.10",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vitest": "^3.0.0"
+  }
+}
