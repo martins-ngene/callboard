@@ -1,0 +1,110 @@
+/* Callboard design tokens · v3 neo-brutalist neon · web (Next.js). Dark only.
+   Rules: 3px borders on every box, 0 radius, hard offset shadows (no blur),
+   neon fills always carry ink-black text, states always pair colour with icon + word. */
+:root {
+  /* Surfaces */
+  --cb-ink: #0D0D12;        /* page background, text on neon */
+  --cb-block: #16161D;      /* cards, rows, tables */
+  --cb-block-2: #1A1A23;    /* nested blocks */
+  --cb-grid: #1F1F29;       /* chart grid lines, skeleton base */
+  --cb-grid-2: #2C2C3A;     /* skeleton pulse */
+  --cb-paper: #F4F4F8;      /* borders, main text, light stickers */
+
+  /* Text */
+  --cb-text: #F4F4F8;
+  --cb-text-2: #C9C9D8;
+  --cb-text-muted: #A6A6BC; /* smallest text: 11px mono labels, passes 4.5:1 on ink */
+  --cb-text-disabled: #5A5A6E; /* decorative only, never for content */
+
+  /* Neon */
+  --cb-purple: #A259FF;     /* brand, open */
+  --cb-green: #19FB9B;      /* hit, primary actions */
+  --cb-acid: #F5FF3B;       /* close to target, warnings, devnet sticker, focus */
+  --cb-orange: #FF6A3D;     /* missed, errors */
+  --cb-purple-wash: rgba(162, 89, 255, .12); /* open-call shading on charts */
+
+  /* Call states: fill + ink text + emoji + word */
+  --cb-open: var(--cb-purple);   /* ⏳ OPEN */
+  --cb-close: var(--cb-acid);    /* 🔥 CLOSE (open and within 5% of target) */
+  --cb-hit: var(--cb-green);     /* 🎯 HIT */
+  --cb-miss: var(--cb-orange);   /* ❌ MISSED (use ✕ when it sits on an orange block) */
+
+  /* Type */
+  --cb-font-display: 'Archivo Variable', system-ui, sans-serif;          /* 900 uppercase headings, 500 body */
+  --cb-font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;    /* numbers, prices, labels, tx hashes */
+  /* Google Fonts: Archivo 500/700/800/900 · JetBrains Mono 500/700/800 */
+  --cb-h1: clamp(48px, 8vw, 96px);   /* leaderboard hero, line-height .9, letter-spacing -3px */
+  --cb-h1-proof: clamp(32px, 4.5vw, 52px);
+  --cb-h2: 24px;                     /* uppercase 900 */
+  --cb-body: 16px;                   /* 500 */
+  --cb-label: 11px;                  /* mono 800, uppercase, letter-spacing 1.6px */
+
+  /* Shape */
+  --cb-radius: 0;
+  --cb-border: 3px solid var(--cb-paper);
+  --cb-border-sticker: 2px solid var(--cb-ink);
+  --cb-shadow-sm: 4px 4px 0 var(--cb-paper);   /* buttons, stickers */
+  --cb-shadow-md: 6px 6px 0;                   /* cards: add the section's accent colour */
+  --cb-shadow-lg: 10px 10px 0;                 /* hero blocks, verdict banner */
+  --cb-sticker-tilt: -3deg;                    /* stickers may rotate -3° to -4° */
+
+  /* Layout */
+  --cb-max: 1200px;  /* content width, 24px side padding; top bar, no sidebar */
+  --cb-gap: 24px;
+  --cb-chart-grid: 40px;
+
+  /* Motion: all off under prefers-reduced-motion */
+  --cb-ease-out: cubic-bezier(.2, .8, .2, 1);
+  --cb-press: 120ms;
+  --cb-row-in: 320ms;
+  --cb-row-stagger: 40ms;
+  --cb-bar-fill: 600ms;
+  --cb-stamp: 350ms;
+  --cb-strike: 400ms;
+  --cb-chart-draw: 1200ms;
+  --cb-ticker-loop: 38s;   /* pauses on hover */
+  --cb-copied: 1500ms;
+}
+
+/* Buttons physically press */
+.cb-btn {
+  display: inline-flex; align-items: center; gap: 8px; height: 48px; padding: 0 18px;
+  border: 3px solid var(--cb-ink); border-radius: 0;
+  font: 800 14px var(--cb-font-display); text-transform: uppercase; letter-spacing: .5px;
+  color: var(--cb-ink); background: var(--cb-green);
+  box-shadow: var(--cb-shadow-sm);
+  transition: transform var(--cb-press), box-shadow var(--cb-press);
+}
+.cb-btn:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--cb-paper); }
+.cb-btn:active { transform: translate(4px, 4px); box-shadow: 0 0 0 var(--cb-paper); }
+.cb-btn:focus-visible, a:focus-visible { outline: 3px solid var(--cb-acid); outline-offset: 3px; }
+
+.cb-block { background: var(--cb-block); border: var(--cb-border); }
+.cb-label { font: 800 var(--cb-label) var(--cb-font-mono); letter-spacing: 1.6px; text-transform: uppercase; }
+.cb-sticker {
+  display: inline-flex; align-items: center; gap: 6px; padding: 5px 9px;
+  border: var(--cb-border-sticker); color: var(--cb-ink);
+  font: 800 11px var(--cb-font-mono); letter-spacing: 1px; text-transform: uppercase; white-space: nowrap;
+}
+
+/* Leaderboard row hover: lift with accent shadow */
+.cb-row { transition: transform var(--cb-press), box-shadow var(--cb-press); }
+.cb-row:is(:hover, :focus-visible), .ranks > .enter:hover .cb-row {
+  transform: translate(-3px, -3px);
+  box-shadow: 7px 7px 0 var(--cb-purple);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* Reference keyframes used in the designs */
+@keyframes cb-row-in { from { opacity: 0; transform: translateX(-16px); } to { opacity: 1; transform: none; } }
+@keyframes cb-bar { from { width: 0; } }
+@keyframes cb-ticker { to { transform: translateX(-50%); } }  /* track holds the items twice */
+@keyframes cb-stamp { 0% { transform: scale(1.8) rotate(-12deg); opacity: 0; } 100% { transform: scale(1) rotate(-4deg); opacity: 1; } }
+@keyframes cb-strike { from { width: 0; } to { width: 100%; } }
+@keyframes cb-draw { from { stroke-dashoffset: 1400; } to { stroke-dashoffset: 0; } }
+@keyframes cb-pop { 0% { transform: scale(0); } 70% { transform: scale(1.15); } 100% { transform: scale(1); } }
+@keyframes cb-skeleton { 0%, 100% { background: #1F1F29; } 50% { background: #2C2C3A; } }
+@keyframes cb-live { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }

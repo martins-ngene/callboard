@@ -1,0 +1,343 @@
+main.proof {
+  gap: 28px;
+  padding-top: 28px;
+  --accent: var(--green);
+}
+main.open-proof {
+  --accent: var(--purple);
+}
+main.miss-proof {
+  --accent: var(--orange);
+}
+.proof aside {
+  padding: 14px;
+  border: var(--line);
+}
+.verdict {
+  display: flex;
+  gap: 28px;
+  align-items: center;
+  padding: 28px;
+  background: var(--accent);
+  color: var(--ink);
+  border: var(--line);
+  box-shadow: 10px 10px var(--paper);
+}
+.stamp {
+  white-space: nowrap;
+  transform: rotate(-4deg);
+  font: 900 clamp(56px, 8vw, 112px)/1 var(--cb-font-display);
+  letter-spacing: -2px;
+  text-transform: uppercase;
+  border: 6px solid;
+  padding: 6px 18px 2px;
+}
+.hit-proof .stamp {
+  animation: cb-stamp 0.35s 1.4s cubic-bezier(0.3, 1.4, 0.5, 1) both;
+}
+.open-proof .stamp {
+  background: var(--paper);
+}
+.verdict h1 {
+  font-size: clamp(28px, 4vw, 46px);
+  letter-spacing: -1px;
+  line-height: 1.02;
+}
+.verdict p {
+  font: 700 15px/1.5 var(--mono);
+  text-transform: uppercase;
+  margin-top: 12px;
+  color: inherit;
+}
+.verdict .strike:after {
+  background: var(--ink);
+  height: 6px;
+  animation-delay: 1.7s;
+}
+.verdict .timer {
+  margin-top: 12px;
+}
+.verdict .meter {
+  border-color: var(--ink);
+}
+.verdict .meter i {
+  background: var(--paper);
+}
+.proof blockquote {
+  font-size: 20px;
+  padding: 16px 18px;
+  box-shadow: 6px 6px var(--purple);
+  font-weight: 700;
+}
+.proof blockquote .label {
+  color: var(--purple);
+  margin-bottom: 6px;
+}
+.chart {
+  border: var(--line);
+  padding: 22px 22px 14px;
+  box-shadow: 8px 8px var(--accent);
+}
+.chart svg {
+  display: block;
+  margin: 16px 0 12px;
+  background-image:
+    linear-gradient(var(--cb-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--cb-grid) 1px, transparent 1px);
+  background-size: 40px 40px;
+  overflow: visible;
+}
+.chart polyline {
+  animation: cb-draw 1.2s ease-out both;
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.target {
+  stroke: var(--accent);
+  stroke-width: 4;
+  stroke-dasharray: 14 10;
+  animation: appear 0.3s 1.2s both;
+}
+.marker {
+  stroke: var(--paper);
+  stroke-width: 4;
+  fill: var(--accent);
+  animation: appear 0.2s 1.4s both;
+}
+.chart i {
+  display: inline-block;
+  width: 22px;
+  border-top: 4px solid var(--paper);
+  vertical-align: middle;
+  margin-left: 12px;
+}
+.chart i:nth-child(2) {
+  border-top: 4px dashed var(--accent);
+}
+.chart i:last-child {
+  width: 12px;
+  height: 12px;
+  background: var(--accent);
+  border: 2px solid var(--paper);
+}
+.facts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+.facts > div {
+  padding: 16px;
+  box-shadow: 5px 5px var(--paper);
+  color: var(--muted);
+}
+.facts strong {
+  display: block;
+  font: 800 24px var(--mono);
+  color: var(--paper);
+  margin: 6px 0;
+}
+.facts .label:last-child {
+  letter-spacing: 0.5px;
+}
+.facts > div:nth-child(3) {
+  background: var(--accent);
+  color: var(--ink);
+}
+.facts > div:nth-child(3) strong {
+  color: inherit;
+}
+.evidence {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 20px;
+}
+.receipts,
+.rules {
+  padding: 22px;
+  box-shadow: 8px 8px var(--purple);
+}
+.receipts {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.receipts pre {
+  white-space: pre-wrap;
+  background: var(--ink);
+  padding: 12px 14px;
+  font: 500 12px/1.45 var(--mono);
+  color: var(--cb-text-2);
+  border: 2px dashed var(--purple);
+}
+.receipt {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.receipt b {
+  font: 700 15px var(--mono);
+  margin-right: auto;
+  text-transform: capitalize;
+}
+.proof .cb-btn {
+  transition: transform var(--cb-press), box-shadow var(--cb-press), background-color 150ms;
+  height: 46px;
+  padding: 0 16px;
+  font-size: 13px;
+}
+.rules {
+  box-shadow: 8px 8px var(--acid);
+}
+.evidence ol {
+  padding-left: 20px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--cb-text-2);
+}
+.evidence li {
+  margin-top: 10px;
+  padding-left: 6px;
+}
+.evidence li::marker {
+  font: 800 18px var(--mono);
+  color: var(--acid);
+}
+@media (max-width: 900px) {
+  .verdict {
+    flex-wrap: wrap;
+  }
+  .evidence {
+    grid-template-columns: 1fr;
+  }
+  .facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 640px) {
+  main.proof {
+    gap: 20px;
+    padding-top: 20px;
+  }
+  .verdict {
+    padding: 18px;
+    gap: 12px;
+    justify-content: space-between;
+    box-shadow: 6px 6px var(--paper);
+  }
+  .stamp {
+    font-size: 36px;
+    padding: 2px 10px;
+    letter-spacing: 0;
+    border-width: 4px;
+  }
+  .verdict h1 {
+    font-size: 30px;
+  }
+  .verdict p {
+    font-size: 12px;
+  }
+  .proof blockquote {
+    padding: 12px 14px;
+    font-size: 16px;
+    box-shadow: 5px 5px var(--purple);
+  }
+  .chart {
+    padding: 12px 10px 8px;
+    box-shadow: 6px 6px var(--accent);
+  }
+  .chart figcaption {
+    display: none;
+  }
+  .chart svg {
+    height: 180px;
+    margin: 0 0 8px;
+  }
+  .chart .label {
+    font-size: 9px;
+    letter-spacing: 0.5px;
+  }
+  .chart .label span:last-child {
+    text-align: right;
+  }
+  .facts {
+    gap: 12px;
+  }
+  .facts > div {
+    padding: 12px;
+    box-shadow: 4px 4px var(--paper);
+  }
+  .facts strong {
+    font-size: 18px;
+  }
+  .facts .label:last-child {
+    font-size: 9px;
+  }
+  .receipts {
+    padding: 16px;
+    box-shadow: 6px 6px var(--purple);
+  }
+  .receipts h2 {
+    font-size: 19px;
+  }
+  .receipt b {
+    width: 100%;
+    font-size: 13px;
+  }
+  .receipt > * {
+    flex: auto;
+  }
+  .proof .cb-btn {
+    padding: 0 8px;
+  }
+  .proof .record-link {
+    display: flex;
+    white-space: normal;
+    text-align: center;
+  }
+}
+@media (max-width: 640px) {
+  .proof .receipt {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .receipt b {
+    grid-column: 1/-1;
+  }
+  .verdict .stamp {
+    font-size: clamp(24px, 8vw, 36px);
+    border-width: 3px;
+  }
+  .verdict {
+    gap: 10px;
+    padding: 14px;
+  }
+  .verdict .label {
+    letter-spacing: 0.6px;
+  }
+  .proof .cb-btn {
+    font-size: 12px;
+  }
+
+  .proof > .actions .cb-btn {
+    flex: auto;
+  }
+}
+
+@media (min-width: 901px) and (max-width: 1100px) {
+  .stamp {
+    font-size: 7vw;
+  }
+}
+.verdict > div:last-child {
+  min-width: 0;
+}
+.proof .receipt .cb-btn {
+  padding-inline: 10px;
+}
