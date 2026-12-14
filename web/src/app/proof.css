@@ -175,6 +175,13 @@ main.miss-proof {
   color: var(--cb-text-2);
   border: 2px dashed var(--purple);
 }
+.receipt-note {
+  margin: 0 0 -8px;
+  font: 600 11px/1.4 var(--mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--cb-text-2);
+}
 .receipt {
   display: flex;
   gap: 12px;

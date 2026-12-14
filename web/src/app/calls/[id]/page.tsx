@@ -243,6 +243,10 @@ export default async function Proof({ params }: Props) {
         <section className="evidence">
           <div className="cb-block receipts">
             <h2>⛓ On-chain receipt</h2>
+            <p className="desktop receipt-note">
+              Call summary. The memo on Solana Explorer is the source of
+              truth.
+            </p>
             <pre className="desktop" aria-label="Call summary">
               {JSON.stringify(
                 {
