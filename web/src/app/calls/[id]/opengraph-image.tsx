@@ -170,6 +170,9 @@ export default async function Image({
           >
             <span
               style={{
+                display: "flex",
+                alignItems: "center",
+                gap: 14,
                 transform: "rotate(-4deg)",
                 padding: "10px 20px",
                 fontSize: 56,
@@ -179,7 +182,8 @@ export default async function Image({
                 boxShadow: "8px 8px " + paper,
               }}
             >
-              {stamp[c.status].toUpperCase()}
+              <StatusIcon status={c.status} />
+              {stamp[c.status].replace(/^\S+\s/, "").toUpperCase()}
             </span>
             <span
               style={{
@@ -254,5 +258,22 @@ export default async function Image({
       </div>
     </div>,
     options,
+  );
+}
+
+// Drawn as SVG so the image never depends on a font that has ✓, ✕ or ⏳.
+function StatusIcon({ status }: { status: "open" | "hit" | "miss" }) {
+  const stroke = { stroke: "currentColor", strokeWidth: 9, strokeLinecap: "square" as const, fill: "none" };
+  return (
+    <svg width="48" height="48" viewBox="0 0 48 48">
+      {status === "hit" && <path d="M8 25 L19 36 L40 12" {...stroke} />}
+      {status === "miss" && <path d="M11 11 L37 37 M37 11 L11 37" {...stroke} />}
+      {status === "open" && (
+        <>
+          <circle cx="24" cy="24" r="17" {...stroke} strokeWidth={6} />
+          <path d="M24 14 V25 H32" {...stroke} strokeWidth={6} />
+        </>
+      )}
+    </svg>
   );
 }
