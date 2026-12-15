@@ -11,11 +11,30 @@ pg.types.setTypeParser(20, (v) => (v === null ? null : Number(v)));
 
 let pool: pg.Pool | undefined;
 
+/**
+ * Works out TLS from the URL. An sslmode in the URL would make pg verify the server certificate,
+ * which fails on hosts with self-signed certificates, so it is removed and TLS is set here instead.
+ * Hosts on Fly.io's private network (.internal, .flympg.net) and localhost connect without TLS unless sslmode asks for it.
+ */
+export function connectionOptions(url: string): { connectionString: string; ssl: pg.PoolConfig["ssl"] } {
+  let parsed: URL;
+  try {
+    parsed = new URL(url);
+  } catch {
+    return { connectionString: url, ssl: undefined };
+  }
+  const mode = parsed.searchParams.get("sslmode");
+  parsed.searchParams.delete("sslmode");
+  const host = parsed.hostname;
+  const privateHost = /^(localhost|127\.0\.0\.1|db)$|\.internal$|\.flympg\.net$/.test(host) || parsed.searchParams.has("host");
+  const wantsSsl = mode ? mode !== "disable" : !privateHost;
+  return { connectionString: parsed.toString(), ssl: wantsSsl ? { rejectUnauthorized: false } : undefined };
+}
+
 export function db(): pg.Pool {
   if (!pool) {
-    const url = config().DATABASE_URL;
-    const needsSsl = /render\.com|neon\.tech|supabase\.co|sslmode=require/.test(url);
-    pool = new pg.Pool({ connectionString: url, ssl: needsSsl ? { rejectUnauthorized: false } : undefined, max: 5 });
+    const { connectionString, ssl } = connectionOptions(config().DATABASE_URL);
+    pool = new pg.Pool({ connectionString, ssl, max: 5 });
   }
   return pool;
 }
