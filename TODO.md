@@ -39,17 +39,17 @@ Left:
 - [ ] Check the `/onchain/search/pools` and OHLCV responses match the client's field names; adjust if not
 - [ ] Stretch: daily digest posted to a group
 - [ ] Stretch: X as a second input
-- [ ] README: add bot handle, web link, API docs link (`<backend URL>/docs`), screenshots/GIFs
+- [x] README: add bot handle, web link, API docs link (`<backend URL>/docs`), screenshots/GIFs
 
 ## Frontend (web)
 
 - [x] `npx create-next-app@latest web` (TypeScript, App Router, Tailwind)
 - [x] `/leaderboard`, `/callers/[username]`, `/calls/[id]` using the shapes in `HANDSHAKE.md`
 - [x] Proof page chart: price line, target line, call and deadline markers, result marker
-- [ ] Check the chart with real CoinGecko history on a deployed proof page
+- [x] Check the chart with real CoinGecko history on a deployed proof page
 - [x] Open Graph image for `/calls/[id]`
 - [x] "Price data by CoinGecko" on every page
-- [ ] Animations from the brief (row stagger, hit-rate count-up, chart draw, hit stamp, miss strike-through, countdown ring, copy button)
+- [x] Animations from the brief (row stagger, hit-rate count-up, chart draw, hit stamp, miss strike-through, countdown ring, copy button)
 - [x] Deploy on Vercel (https://usecallboard.vercel.app)
 
 ## UI/UX
@@ -58,7 +58,7 @@ Left:
 - [x] Designs: leaderboard, caller profile, proof page, call states
 - [x] Bot profile picture and description
 - [ ] Demo script and storyboard (3 minutes)
-- [ ] 2 to 4 screenshots or GIFs for the README
+- [x] 2 to 4 screenshots or GIFs for the README
 
 ## Demo and submission
 

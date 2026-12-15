@@ -4,7 +4,7 @@ import { labels, stateOf, short } from "@/format";
 import { Refresh, Retry } from "./live";
 
 export const bot =
-  "https://t.me/" + (process.env.TELEGRAM_BOT_USERNAME || "CallboardBot");
+  "https://t.me/" + (process.env.TELEGRAM_BOT_USERNAME || "callboardy_bot");
 export function Header({
   board = false,
   cluster = "devnet",

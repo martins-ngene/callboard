@@ -1,4 +1,5 @@
 "use client";
+import { Counter } from "./live";
 import { useState } from "react";
 import Link from "next/link";
 import type { Call, CallerStats } from "@/api";
@@ -134,7 +135,7 @@ export function Rankings({
                         }}
                       />
                     </span>
-                    <b>{rate(p.hitRate)}</b>
+                    <b><Counter value={p.hitRate} /></b>
                   </span>
                   <span className="hits">
                     {p.hits}/{p.hits + p.misses}

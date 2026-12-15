@@ -36,28 +36,40 @@ export function Countdown({
   now: number;
 }) {
   const [time, setTime] = useState(now);
+  const deadline = Date.parse(end);
+  const total = deadline - Date.parse(start);
+  const ms = deadline - time;
+  const remaining = total > 0 ? Math.max(0, Math.min(1, ms / total)) : 0;
   useEffect(() => {
-    const id = setInterval(() => setTime(Date.now()), 1000);
+    const id = setInterval(() => {
+      const current = Date.now();
+      setTime(current);
+      if (current >= deadline) clearInterval(id);
+    }, 1000);
     return () => clearInterval(id);
-  }, []);
-  const ms = Date.parse(end) - time;
+  }, [deadline]);
+
   return (
-    <div className="timer label">
+    <div className="timer label" role="timer">
       <div className="meter">
-        <i
-          style={{
-            width:
-              Math.max(
-                0,
-                Math.min(
-                  100,
-                  (ms / (Date.parse(end) - Date.parse(start))) * 100,
-                ),
-              ) + "%",
-          }}
-        />
+        <i style={{ width: remaining * 100 + "%" }} />
       </div>
-      {ms > 0 ? duration(ms) + " left" : "Grading"}
+      <svg className="countdown-ring" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="10" opacity="0.25" />
+        <circle
+          cx="12"
+          cy="12"
+          r="10"
+          pathLength="100"
+          strokeDasharray="100"
+          strokeDashoffset={100 * (1 - remaining)}
+        />
+      </svg>
+      {ms <= 0
+        ? "Grading"
+        : ms < 60000
+          ? Math.ceil(ms / 1000) + "s left"
+          : duration(ms) + " left"}
     </div>
   );
 }

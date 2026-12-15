@@ -6,6 +6,18 @@ Send a call to the Callboard Telegram bot in plain words, such as `BONK +40% in 
 
 Built for the Long Tail hackathon (CoinGecko API x Superteam), AI Agents track.
 
+[Open Callboard](https://usecallboard.vercel.app) · [@callboardy_bot on Telegram](https://t.me/callboardy_bot) · [API docs](https://callboard-api.fly.dev/docs)
+
+## Web preview
+
+These screenshots show real Solana devnet calls from 15 December 2026. Follow the links for current results.
+
+| [Leaderboard](https://usecallboard.vercel.app/leaderboard) | [SOL proof and receipts](https://usecallboard.vercel.app/calls/21ab201a-0317-4953-920d-ab8272b4f0a7) |
+| --- | --- |
+| ![Leaderboard ranked by hit rate](docs/screenshots/leaderboard.png) | ![SOL proof with countdown, price history and receipt](docs/screenshots/sol-proof.png) |
+
+Price data by [CoinGecko](https://www.coingecko.com/en/api).
+
 ## Repository layout
 
 ```
