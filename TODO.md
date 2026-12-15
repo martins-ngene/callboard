@@ -6,13 +6,13 @@ Tick items as they land. Anything that changes the API, routes or call states go
 
 ## Setup (anyone, tonight)
 
-- [ ] Create the Telegram bot with @BotFather; set the name, description and picture
+- [x] Create the Telegram bot with @BotFather; set the name, description and picture (@callboardy_bot)
 - [ ] Add the bot to the demo group and make it an admin (no permissions needed) so `/call` and mentions reach it
-- [ ] Put the CoinGecko key in `backend/.env` and run `npm run smoke:coingecko`
-- [ ] Put the LLM key in `backend/.env` and run `npm run smoke:parse`
-- [ ] Generate the agent wallet (`npm run wallet:new`) and fund it with devnet SOL
-- [ ] Local Postgres: `docker compose up -d db` (Fly Managed Postgres for production)
-- [ ] Push to a public GitHub repo
+- [x] Put the CoinGecko key in `backend/.env` and run `npm run smoke:coingecko`
+- [x] Put the LLM key in `backend/.env` and run `npm run smoke:parse`
+- [x] Generate the agent wallet (`npm run wallet:new`) and fund it with devnet SOL
+- [x] Local Postgres: `docker compose up -d db` (Fly Managed Postgres for production)
+- [x] Push to a public GitHub repo
 
 ## Backend
 
@@ -30,10 +30,12 @@ Done:
 - [x] Unit tests for grading, parsing, formatting and memo encoding
 
 Left:
-- [ ] Run end to end against real keys: one call in a DM, one in a group, confirm, see the memo on Explorer
+- [x] Run end to end against real keys in a DM: call, confirm, memo on Explorer
+- [ ] Same in a group with the bot as admin
 - [ ] Tune the parser prompt with `npm run smoke:parse` on real messages from crypto Telegram groups
-- [ ] Deploy to Fly.io (`backend/README.md`) with Managed Postgres, and set `WEB_BASE_URL` to the web app URL
-- [ ] Confirm the grader resolves a short call (15 minutes) and replies in the chat
+- [x] Deploy to Fly.io with Managed Postgres in fra (https://callboard-api.fly.dev, docs at /docs)
+- [ ] Set `WEB_BASE_URL=https://usecallboard.vercel.app` on Fly and Vercel, and check Proof page links open from Telegram
+- [x] Confirm the grader resolves a short call and replies in the chat (10-minute calls, locally and on Fly)
 - [ ] Check the `/onchain/search/pools` and OHLCV responses match the client's field names; adjust if not
 - [ ] Stretch: daily digest posted to a group
 - [ ] Stretch: X as a second input
@@ -41,19 +43,20 @@ Left:
 
 ## Frontend (web)
 
-- [ ] `npx create-next-app@latest web` (TypeScript, App Router, Tailwind)
-- [ ] `/leaderboard`, `/callers/[username]`, `/calls/[id]` using the shapes in `HANDSHAKE.md`
-- [ ] Proof page chart: price line, target line, call and deadline markers, result marker
-- [ ] Open Graph image for `/calls/[id]`
-- [ ] "Price data by CoinGecko" on every page
+- [x] `npx create-next-app@latest web` (TypeScript, App Router, Tailwind)
+- [x] `/leaderboard`, `/callers/[username]`, `/calls/[id]` using the shapes in `HANDSHAKE.md`
+- [x] Proof page chart: price line, target line, call and deadline markers, result marker
+- [ ] Check the chart with real CoinGecko history on a deployed proof page
+- [x] Open Graph image for `/calls/[id]`
+- [x] "Price data by CoinGecko" on every page
 - [ ] Animations from the brief (row stagger, hit-rate count-up, chart draw, hit stamp, miss strike-through, countdown ring, copy button)
-- [ ] Deploy on Vercel, send the URL to Backend for `WEB_BASE_URL`
+- [x] Deploy on Vercel (https://usecallboard.vercel.app)
 
 ## UI/UX
 
 - [ ] Review and rewrite bot copy in `backend/src/bot/messages.ts`
-- [ ] Designs: leaderboard, caller profile, proof page, call states
-- [ ] Bot profile picture and description
+- [x] Designs: leaderboard, caller profile, proof page, call states
+- [x] Bot profile picture and description
 - [ ] Demo script and storyboard (3 minutes)
 - [ ] 2 to 4 screenshots or GIFs for the README
 
