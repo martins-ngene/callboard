@@ -68,6 +68,7 @@ Locally that is http://localhost:8080/docs. The API is read-only: it lists recor
 ## How it works
 
 1. A user sends a call to the bot (any message in a private chat; `/call …`, a mention or a reply in groups).
+   Telegram bots run in privacy mode, so in a group the bot only receives `/call@BotName`, replies to its own messages, and plain `/call` when it was the last bot to post. Make the bot a group admin (no permissions needed) and it receives everything, so plain `/call` and mentions work too; it still ignores messages not meant for it.
 2. An LLM extracts the token, direction, target and deadline into a fixed schema. It never supplies prices. If anything is missing it asks one question back.
 3. The agent resolves the token with CoinGecko (listed coins first, then Solana onchain pools, or a mint address directly) and fetches the live price.
 4. The bot shows how it read the call, the live price and the move needed, with **Confirm**, **Cancel** and buttons for other matching tokens.

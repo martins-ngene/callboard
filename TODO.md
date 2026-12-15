@@ -7,6 +7,7 @@ Tick items as they land. Anything that changes the API, routes or call states go
 ## Setup (anyone, tonight)
 
 - [ ] Create the Telegram bot with @BotFather; set the name, description and picture
+- [ ] Add the bot to the demo group and make it an admin (no permissions needed) so `/call` and mentions reach it
 - [ ] Put the CoinGecko key in `backend/.env` and run `npm run smoke:coingecko`
 - [ ] Put the LLM key in `backend/.env` and run `npm run smoke:parse`
 - [ ] Generate the agent wallet (`npm run wallet:new`) and fund it with devnet SOL
