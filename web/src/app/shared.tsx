@@ -46,6 +46,8 @@ export function Header({
           <a
             className="cb-btn"
             href={bot}
+            target="_blank"
+            rel="noopener noreferrer"
             aria-label="Open Callboard on Telegram"
           >
             <svg

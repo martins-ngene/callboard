@@ -54,7 +54,7 @@ function Early({
             one lucky call can’t top the board. Here’s who’s on the way.
           </p>
         </div>
-        <a className="cb-btn paper" href={bot}>
+        <a className="cb-btn paper" href={bot} target="_blank" rel="noopener noreferrer">
           Make the first calls
         </a>
       </section>

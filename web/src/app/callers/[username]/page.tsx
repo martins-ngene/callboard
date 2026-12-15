@@ -54,7 +54,7 @@ export default async function Profile({
                 Records start with a caller’s first confirmed call in Telegram.
               </p>
             </div>
-            <a className="cb-btn purple" href={bot}>
+            <a className="cb-btn purple" href={bot} target="_blank" rel="noopener noreferrer">
               Make a call in Telegram
             </a>
           </section>

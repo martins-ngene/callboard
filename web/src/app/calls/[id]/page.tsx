@@ -298,7 +298,7 @@ export default async function Proof({ params }: Props) {
         <div className="actions">
           <Copy primary label="Copy proof link" />
           <Share />
-          <a className="cb-btn purple" href={bot}>
+          <a className="cb-btn purple" href={bot} target="_blank" rel="noopener noreferrer">
             Make your own call
           </a>
         </div>

@@ -18,7 +18,7 @@ export default function Missing() {
             <Link className="cb-btn" href="/leaderboard">
               Leaderboard
             </Link>
-            <a className="cb-btn paper" href={bot}>
+            <a className="cb-btn paper" href={bot} target="_blank" rel="noopener noreferrer">
               Open the bot
             </a>
           </div>
