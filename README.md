@@ -8,6 +8,30 @@ Built for the Long Tail hackathon (CoinGecko API x Superteam), AI Agents track.
 
 [Open Callboard](https://usecallboard.vercel.app) · [@callboardy_bot on Telegram](https://t.me/callboardy_bot) · [API docs](https://callboard-api.fly.dev/docs)
 
+## Try it live
+
+No setup needed. Everything below runs on Solana devnet with live CoinGecko data.
+
+| What | Where |
+|---|---|
+| Make a call | [t.me/callboardy_bot](https://t.me/callboardy_bot): send e.g. `SOL +0.5% in 30 minutes`, check the card, tap Confirm |
+| Leaderboard and proof pages | [usecallboard.vercel.app](https://usecallboard.vercel.app) |
+| API docs (Swagger UI, try every endpoint) | [callboard-api.fly.dev/docs](https://callboard-api.fly.dev/docs) |
+| Every receipt the agent has written | [Agent wallet on Solana Explorer](https://explorer.solana.com/address/6d7sGxNc2sF4KjrT1X1PF7CnQyMaiNss7xEepiSDNvQ3?cluster=devnet) |
+| Demo video (3 min) | DEMO_VIDEO_URL |
+
+**In a Telegram group:** add the bot as a group admin (no permissions needed), then use `/call …` or mention `@callboardy_bot`. Telegram's privacy mode hides other messages from bots that aren't admins.
+
+**Calls must be at least 5 minutes long.** The result arrives as a reply to your call within about a minute of the target being hit or the deadline passing.
+
+## In Telegram
+
+Real calls on 15 December 2026: the agent reads the call, records it on Solana with the CoinGecko price, then grades it and replies with both receipts.
+
+| Making calls | Results |
+|---|---|
+| <img src="docs/screenshots/telegram-call.jpg" alt="Bot rejecting a too-short call, then recording SOL and BONK calls with CoinGecko prices and onchain receipts" width="320"> | <img src="docs/screenshots/telegram-results.jpg" alt="Bot replying MISS for the SOL and BONK calls with the deciding price, method, record and both receipts" width="320"> |
+
 ## Web preview
 
 These screenshots show real Solana devnet calls from 15 December 2026. Follow the links for current results.
@@ -121,3 +145,13 @@ Every number the agent reports comes from one of these calls, with the time it w
 ## Data attribution
 
 Price data by [CoinGecko](https://www.coingecko.com/en/api).
+
+## Built during the hackathon
+
+Callboard is a new project. All of it (agent, bot, grader, API, web app and deployment) was built from 13 to 15 December 2026 for the Long Tail hackathon. The full history is in the commit log.
+
+## Team
+
+- Martins Ngene ([@martins_ngene](https://x.com/martins_ngene))
+- [@siri_dev04](https://x.com/siri_dev04)
+- [@Dan_Jsoh](https://x.com/Dan_Jsoh)
