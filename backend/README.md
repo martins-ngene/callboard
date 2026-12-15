@@ -17,7 +17,7 @@ One-time setup, from `backend/`:
 ```bash
 fly auth login
 fly launch --no-deploy --copy-config --name <your-app-name>   # keeps fly.toml; say no to any database or Redis it offers
-fly mpg create --name callboard-db --region ams              # Managed Postgres, same region as the app
+fly mpg create --name callboard-db --region fra              # Developer plan is enough; same region as the app
 fly mpg attach <cluster-id> -a <your-app-name>               # sets the DATABASE_URL secret
 grep -v -e '^DATABASE_URL' -e '^PORT' -e '^#' -e '^$' -e '=$' .env | fly secrets import   # skips comments and empty values
 fly deploy --ha=false

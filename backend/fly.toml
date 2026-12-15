@@ -1,38 +1,39 @@
-# Fly.io config for the Callboard backend (bot + grader + API in one process).
+# fly.toml app configuration file generated for callboard-api on 2026-12-15T02:21:58+01:00
+#
+# See https://docs.fly.io/reference/configuration for information about how to use this file.
+#
 # The bot uses Telegram long polling, so exactly ONE machine must run at all times:
-# deploy with `fly deploy --ha=false` and never scale above 1.
+# deploy with `fly deploy --ha=false` and never scale above 1. Managed Postgres is in fra too.
 
-app = "callboard-api"          # change to your app name (must be unique on Fly.io)
-primary_region = "ams"         # Amsterdam: close to Telegram's servers and Nigeria; use the same region for Postgres
-
-kill_signal = "SIGINT"         # the app shuts down cleanly on SIGINT
-kill_timeout = "10s"
+app = 'callboard-api'
+primary_region = 'fra'
+kill_signal = 'SIGINT'
+kill_timeout = '10s'
 
 [build]
-  dockerfile = "Dockerfile"
+  dockerfile = 'Dockerfile'
 
 [env]
-  PORT = "8080"
-  SOLANA_CLUSTER = "devnet"
-  SOLANA_RPC_URL = "https://api.devnet.solana.com"
-  COINGECKO_API_TIER = "pro"
-  LLM_PROVIDER = "openai"
+  COINGECKO_API_TIER = 'pro'
+  LLM_PROVIDER = 'openai'
+  PORT = '8080'
+  SOLANA_CLUSTER = 'devnet'
+  SOLANA_RPC_URL = 'https://api.devnet.solana.com'
 
 [http_service]
   internal_port = 8080
   force_https = true
-  auto_stop_machines = "off"   # never stop: the bot and grader must keep running
+  auto_stop_machines = 'off'  # never stop: the bot and grader must keep running
   auto_start_machines = true
   min_machines_running = 1
 
   [[http_service.checks]]
-    method = "GET"
-    path = "/health"
-    interval = "30s"
-    timeout = "5s"
-    grace_period = "20s"
+    interval = '30s'
+    timeout = '5s'
+    grace_period = '20s'
+    method = 'GET'
+    path = '/health'
 
 [[vm]]
-  memory = "512mb"
-  cpu_kind = "shared"
+  memory = '512mb'
   cpus = 1
