@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { interpret } from "./parseCall.js";
+import { interpret, nextDays } from "./parseCall.js";
 
 const base = {
   is_call: true,
@@ -43,5 +43,15 @@ describe("interpret", () => {
   it("handles malformed model output", () => {
     const r = interpret({ nonsense: true });
     expect(r.ok).toBe(false);
+  });
+});
+
+describe("nextDays", () => {
+  it("names the coming weekdays with their dates", () => {
+    // Tuesday 15 Dec 2026
+    const s = nextDays(new Date("2026-12-15T02:53:00Z"));
+    expect(s.startsWith("Wednesday 2026-12-16")).toBe(true);
+    expect(s).toContain("Saturday 2026-12-19");
+    expect(s.endsWith("Tuesday 2026-12-22")).toBe(true);
   });
 });

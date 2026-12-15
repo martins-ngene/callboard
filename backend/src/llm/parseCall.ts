@@ -37,10 +37,23 @@ const JSON_SCHEMA = {
   required: ["is_call", "token_query", "direction", "target_kind", "target_value", "deadline_iso", "clarify_question"],
 } as const;
 
+const WEEKDAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+
+/** "Wednesday 2026-12-16, Thursday 2026-12-17, …" so the model never has to work out weekdays itself. */
+export function nextDays(now: Date): string {
+  const out: string[] = [];
+  for (let i = 1; i <= 7; i++) {
+    const d = new Date(now.getTime() + i * 86_400_000);
+    out.push(`${WEEKDAYS[d.getUTCDay()]} ${d.toISOString().slice(0, 10)}`);
+  }
+  return out.join(", ");
+}
+
 function systemPrompt(now: Date): string {
   return [
     "You extract crypto price calls from chat messages for Callboard, which records and grades them.",
-    `The current time is ${now.toISOString()} (UTC).`,
+    `The current time is ${now.toISOString()} (UTC), a ${WEEKDAYS[now.getUTCDay()]}.`,
+    `For reference, the next 7 days are: ${nextDays(now)}.`,
     "Rules:",
     "- Only extract what the message says. Never invent a token, target or deadline.",
     "- A call needs a token, a target (price or percent move) and a deadline. If any is missing or unclear, set clarify_question to one short question and leave the missing fields null.",
