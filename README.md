@@ -6,7 +6,7 @@ Send a call to the Callboard Telegram bot in plain words, such as `BONK +40% in 
 
 Built for the Long Tail hackathon (CoinGecko API x Superteam), AI Agents track.
 
-[Open Callboard](https://usecallboard.vercel.app) · [@callboardy_bot on Telegram](https://t.me/callboardy_bot) · [API docs](https://callboard-api.fly.dev/docs)
+[Open Callboard](https://usecallboard.vercel.app) · [@callboardy_bot on Telegram](https://t.me/callboardy_bot) · [API docs](https://callboard-api.fly.dev/docs) · [Demo video](https://youtu.be/lI3Q0CzOxEo)
 
 ## Try it live
 
@@ -18,7 +18,7 @@ No setup needed. Everything below runs on Solana devnet with live CoinGecko data
 | Leaderboard and proof pages | [usecallboard.vercel.app](https://usecallboard.vercel.app) |
 | API docs (Swagger UI, try every endpoint) | [callboard-api.fly.dev/docs](https://callboard-api.fly.dev/docs) |
 | Every receipt the agent has written | [Agent wallet on Solana Explorer](https://explorer.solana.com/address/6d7sGxNc2sF4KjrT1X1PF7CnQyMaiNss7xEepiSDNvQ3?cluster=devnet) |
-| Demo video (3 min) | DEMO_VIDEO_URL |
+| Demo video (3 min) | [youtu.be/lI3Q0CzOxEo](https://youtu.be/lI3Q0CzOxEo) |
 
 **In a Telegram group:** add the bot as a group admin (no permissions needed), then use `/call …` or mention `@callboardy_bot`. Telegram's privacy mode hides other messages from bots that aren't admins.
 
