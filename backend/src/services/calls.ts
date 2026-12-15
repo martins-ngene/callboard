@@ -22,14 +22,32 @@ export function targetFromKind(kind: "price" | "percent", value: number, priceNo
   return kind === "price" ? value : priceNow * (1 + value / 100);
 }
 
-/** Checks deadline bounds. Returns a reason string when the deadline is not allowed. */
-export function checkDeadline(deadline: Date, now: Date): string | null {
-  const c = config();
-  const minMs = c.MIN_CALL_MINUTES * 60_000;
-  const maxMs = c.MAX_CALL_DAYS * 86_400_000;
-  if (deadline.getTime() - now.getTime() < minMs) return `the deadline must be at least ${c.MIN_CALL_MINUTES} minutes away`;
-  if (deadline.getTime() - now.getTime() > maxMs) return `the deadline can be at most ${c.MAX_CALL_DAYS} days away`;
+/** Time it takes to read a call and tap Confirm, allowed on top of the minimum. */
+export const DEADLINE_GRACE_MS = 60_000;
+
+/**
+ * Checks deadline bounds. Returns a reason string when the deadline is not allowed.
+ * "in 5 minutes" resolves to exactly the minimum, and parsing takes a few seconds, so the minimum
+ * gets a one-minute grace when the call is read. At confirm time the call only needs a minute left.
+ */
+export function deadlineProblem(
+  deadline: Date,
+  now: Date,
+  limits: { minMinutes: number; maxDays: number },
+  stage: "prepare" | "confirm",
+): string | null {
+  const left = deadline.getTime() - now.getTime();
+  if (left > limits.maxDays * 86_400_000) return `the deadline can be at most ${limits.maxDays} days away`;
+  if (stage === "prepare" && left < limits.minMinutes * 60_000 - DEADLINE_GRACE_MS) {
+    return `the deadline must be at least ${limits.minMinutes} minutes away`;
+  }
+  if (stage === "confirm" && left < DEADLINE_GRACE_MS) return "the deadline is less than a minute away now. Send the call again with a later deadline";
   return null;
+}
+
+export function checkDeadline(deadline: Date, now: Date, stage: "prepare" | "confirm" = "prepare"): string | null {
+  const c = config();
+  return deadlineProblem(deadline, now, { minMinutes: c.MIN_CALL_MINUTES, maxDays: c.MAX_CALL_DAYS }, stage);
 }
 
 async function priceCandidate(candidates: TokenCandidate[], chosen: number, base: Omit<PendingPayload, "chosen" | "candidates" | "targetPrice" | "priceAtCall" | "priceSourceAt">, now: Date): Promise<PrepareOutcome> {
@@ -118,7 +136,7 @@ export async function confirm(input: {
   const token = p.candidates[p.chosen]!;
   const now = new Date();
   const deadline = new Date(p.deadline);
-  const problem = checkDeadline(deadline, now);
+  const problem = checkDeadline(deadline, now, "confirm");
   if (problem) return { kind: "failed", reason: problem };
 
   const caller = await repo.upsertCaller({ tgUserId: input.tgUserId, username: input.username, displayName: input.displayName });
