@@ -44,6 +44,8 @@ npm run smoke:parse             # checks the LLM call parser
 npm run dev                     # bot + grader + API on :8080
 ```
 
+Deploying: the backend runs on Fly.io (`backend/fly.toml`); see `backend/README.md`.
+
 Then message your bot: `SOL above $300 by Friday`.
 
 Other commands:

@@ -16,7 +16,7 @@ The contract between UI/UX, Frontend and Backend. If you need something to chang
 
 | Thing | Local | Deployed |
 |---|---|---|
-| Backend API | `http://localhost:8080` | set after first deploy (Render/Railway/Fly) |
+| Backend API | `http://localhost:8080` | `https://<app>.fly.dev` (Fly.io) |
 | Web app | `http://localhost:3000` | set after first deploy (Vercel) |
 | Solana cluster | devnet | devnet |
 

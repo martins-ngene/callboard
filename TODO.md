@@ -11,7 +11,7 @@ Tick items as they land. Anything that changes the API, routes or call states go
 - [ ] Put the CoinGecko key in `backend/.env` and run `npm run smoke:coingecko`
 - [ ] Put the LLM key in `backend/.env` and run `npm run smoke:parse`
 - [ ] Generate the agent wallet (`npm run wallet:new`) and fund it with devnet SOL
-- [ ] Create a Postgres database (Render, Neon or Supabase) and set `DATABASE_URL`
+- [ ] Local Postgres: `docker compose up -d db` (Fly Managed Postgres for production)
 - [ ] Push to a public GitHub repo
 
 ## Backend
@@ -32,7 +32,7 @@ Done:
 Left:
 - [ ] Run end to end against real keys: one call in a DM, one in a group, confirm, see the memo on Explorer
 - [ ] Tune the parser prompt with `npm run smoke:parse` on real messages from crypto Telegram groups
-- [ ] Deploy (Render web service + Postgres, or Railway/Fly) and set `WEB_BASE_URL` to the web app URL
+- [ ] Deploy to Fly.io (`backend/README.md`) with Managed Postgres, and set `WEB_BASE_URL` to the web app URL
 - [ ] Confirm the grader resolves a short call (15 minutes) and replies in the chat
 - [ ] Check the `/onchain/search/pools` and OHLCV responses match the client's field names; adjust if not
 - [ ] Stretch: daily digest posted to a group

@@ -8,15 +8,29 @@ See the root `README.md` for setup and `../HANDSHAKE.md` for the API contract.
 
 All variables are listed with comments in `.env.example`. The process refuses to start and lists what is missing if any required value is absent.
 
-## Deploying
+## Deploying (Fly.io)
 
-Any host that keeps a long-running process works (the bot uses long polling, so no webhook URL is needed).
+The bot uses Telegram long polling, so **exactly one machine** must run, and it must never stop. `fly.toml` is set up for that (`auto_stop_machines = "off"`, `min_machines_running = 1`); always deploy with `--ha=false`.
 
-**Render:** New → Web Service from the repo, root directory `backend`, build command `npm ci && npm run build`, start command `npm start`, health check path `/health`. Add a Render Postgres instance and paste its internal URL into `DATABASE_URL`. Add the other variables from `.env.example`.
+One-time setup, from `backend/`:
 
-**Docker:** `docker build -t callboard-backend . && docker run --env-file .env -p 8080:8080 callboard-backend`
+```bash
+fly auth login
+fly launch --no-deploy --copy-config --name <your-app-name>   # keeps fly.toml; say no to any database or Redis it offers
+fly mpg create --name callboard-db --region ams              # Managed Postgres, same region as the app
+fly mpg attach <cluster-id> -a <your-app-name>               # sets the DATABASE_URL secret
+grep -v -e '^DATABASE_URL' -e '^PORT' -e '^#' -e '^$' -e '=$' .env | fly secrets import   # skips comments and empty values
+fly deploy --ha=false
+```
 
-Run only one instance at a time: two bot processes polling the same token conflict.
+Then:
+
+- Check `https://<your-app-name>.fly.dev/health` and `https://<your-app-name>.fly.dev/docs`.
+- `fly logs` should show `[bot] @YourBot running`. Stop any local `npm run dev` first: two copies polling the same bot token conflict.
+- After the web app is deployed, set its URL: `fly secrets set WEB_BASE_URL=https://<your-web-app>.vercel.app`.
+- Later deploys: `fly deploy --ha=false`. If `fly status` ever shows two machines, run `fly scale count 1`.
+
+**Docker anywhere else:** `docker build -t callboard-backend . && docker run --env-file .env -p 8080:8080 callboard-backend`
 
 ## Code map
 
